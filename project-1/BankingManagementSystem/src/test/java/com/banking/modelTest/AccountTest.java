@@ -1,4 +1,6 @@
-package com.banking.model;
+package com.banking.modelTest;
+
+import com.banking.model.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,11 +9,6 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 
 class AccountTest {
-	
-	@Test
-	void test() {
-		fail("Not yet implemented");
-	}
 	
 	@Test
 	void testNextId() {

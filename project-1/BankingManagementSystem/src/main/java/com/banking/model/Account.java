@@ -6,7 +6,7 @@ import com.banking.exception.InsufficientBalanceException;
 import com.banking.utility.*;
 
 public class Account {
-    protected static int nextId = 0;
+    public static int nextId = 0;
     
     private int id;
     private int customerId;
