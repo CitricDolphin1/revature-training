@@ -9,10 +9,12 @@ public class Customer {
     private int id;
     private String email;
     private String phone;
-    private Dictionary<Integer, Account> accounts = new Hashtable<>();
 
     public void setNextId(int newNextId) {
         nextId = newNextId;
+    }
+    public int getNextId() {
+    	return nextId;
     }
 
     public int getId() {
@@ -31,20 +33,11 @@ public class Customer {
         return phone;
     }
 
-    public void addAccount(Account acct) {
-        this.accounts.put(acct.getId(), acct);
-    }
-
-    public Account getAcct(int id) {
-        return this.accounts.get(id);
-    }
-
-    public Customer(int id, String name, String email, String phone, Dictionary<Integer, Account> accounts) {
+    public Customer(int id, String name, String email, String phone) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.phone = phone;
-        this.accounts = accounts;
     }
 
     private Customer(String name, String email, String phone) {

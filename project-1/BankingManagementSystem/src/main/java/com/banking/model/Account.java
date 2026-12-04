@@ -30,6 +30,14 @@ public class Account {
     public double getBalance() {
         return balance;
     }
+    
+    public String getType() {
+    	return type;
+    }
+    
+    public LocalDate getCreationDate() {
+    	return creationDate;
+    }
 
     public void deposit(double amt) {
         balance += amt;
