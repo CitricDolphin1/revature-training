@@ -97,7 +97,8 @@ public class InputUtility {
             email == "" ||
             email == null ||
             email.length() < 6 || //shortest possible valid email format: a@b.co
-            email.charAt(0) == '@'
+            email.charAt(0) == '@' ||
+            email.charAt(email.length() - 1) == '.' //email can not end in a dot
         )
         {
             return false;
@@ -112,7 +113,7 @@ public class InputUtility {
             
             if (letter == '@') {
                 if (foundAtSign) {
-                    return false;
+                    return false; //only one @ sign allowed
                 } else {
                     foundAtSign = true;
                     continue;
