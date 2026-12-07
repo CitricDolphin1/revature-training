@@ -2,6 +2,7 @@ package com.banking.model;
 
 import java.time.LocalDate;
 import java.util.Dictionary;
+import java.util.Map;
 
 public class CurrentAccount extends Account {
     public CurrentAccount(int id, int customerId, double balance, LocalDate creationDate) {
@@ -9,7 +10,7 @@ public class CurrentAccount extends Account {
         super.type = "current";
     }
 
-    public CurrentAccount(Dictionary<Integer, Customer> customers) {
+    public CurrentAccount(Map<Integer, Customer> customers) {
         super("current", customers);
     }
 }

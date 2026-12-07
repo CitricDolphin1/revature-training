@@ -30,21 +30,20 @@ public class InputUtility {
 
     public static double getFundAmt() {
         double amt = -1.0D;
-        Boolean isValid = false;
+        boolean isValid = false;
 
         while (!isValid) {
-            System.out.print("Enter amount: ");
             String input = scanner.nextLine();
             
             try {
                 amt = Double.parseDouble(input);
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Invalid amount.");
                 continue;
             }
 
             //Enforce only two decimal places
-            if ((amt * 100) % 1 != 0.0) {
+            if (amt != Math.round(amt * 100) / 100.0) {
                 System.out.println("Invalid amount.");
                 continue;
             }
@@ -92,10 +91,10 @@ public class InputUtility {
         }
     }
 
-    private static Boolean isValidEmail(String email) {
+    private static boolean isValidEmail(String email) {
         if (
-            email == "" ||
             email == null ||
+            email.equals("") ||
             email.length() < 6 || //shortest possible valid email format: a@b.co
             email.charAt(0) == '@' ||
             email.charAt(email.length() - 1) == '.' //email can not end in a dot
@@ -104,8 +103,8 @@ public class InputUtility {
             return false;
         }
         
-        Boolean foundAtSign = false;
-        Boolean hasDot = false;
+        boolean foundAtSign = false;
+        boolean hasDot = false;
         int charsAfterDot = 0;
 
         for (int i = 0; i < email.length(); i++) {
@@ -148,12 +147,10 @@ public class InputUtility {
             }
 
             //Make sure every character is a digit
-            Boolean isValid = true;
+            boolean isValid = true;
             for (int i = 0; i < phone.length(); i++) {
                 char letter = phone.charAt(i);
-                try {
-                    int _ = (int)letter;
-                } catch (Exception e) {
+                if (!Character.isDigit(letter)) {
                     System.out.println("Invalid phone number.");
                     isValid = false;
                     break;

@@ -86,7 +86,7 @@ public class DbConnection {
 	}
 	
 	public void addCustomer(Customer customer) throws IOException, SQLException {
-		String sql = "INSERT INTO Customers (CustomerID, Name, Email Phone) "
+		String sql = "INSERT INTO Customers (CustomerID, Name, Email, Phone) "
 				+ "VALUES (?, ?, ?, ?);";
 		int id = customer.getId();
 		String name = customer.getName();
@@ -245,9 +245,9 @@ public class DbConnection {
 	}
 	
 	public void addTransaction(Transaction transaction) throws IOException, SQLException {
-		String sqlTransfer = "INSERT INTO Transactions (TransactionID, Type, Amount, ToAccount, FromAccount) "
+		String sqlTransfer = "INSERT INTO Transactions (TransactionID, Type, Amount, ToAccountID, FromAccountID) "
 				+ "VALUES (?, ?, ?, ?, ?);";
-		String sqlNormal = "INSERT INTO Transactions (TransactionID, Type, Amount, ToAccount) "
+		String sqlNormal = "INSERT INTO Transactions (TransactionID, Type, Amount, ToAccountID) "
 				+ "VALUES (?, ?, ?, ?);";
 		
 		int id = transaction.getId();
@@ -280,7 +280,7 @@ public class DbConnection {
 		
 	}
 	
-	public List<Transaction> getTransactions() throws IOException, SQLException {
+	public List<Transaction> getAllTransactions() throws IOException, SQLException {
 		String sql = "SELECT * FROM Transactions";
 		
 		Connection conn = getConnection();
@@ -308,29 +308,103 @@ public class DbConnection {
 	}
 	
 	public int getHighestCustomerId() throws IOException, SQLException {
-		return getTableMaxId("Customers");
+		return getTableMaxId("Customers", "CustomerID");
 	}
 	
 	public int getHighestAccountId() throws IOException, SQLException {
-		return getTableMaxId("Accounts");
+		return getTableMaxId("Accounts", "AccountID");
 	}
 	
 	public int getHighestTransactionId() throws IOException, SQLException {
-		return getTableMaxId("Transactions");
+		return getTableMaxId("Transactions", "TransactionID");
 	}
 	
-	private int getTableMaxId(String tableName) throws IOException, SQLException {
-		String sql = "SELECT MAX(CustomerID) AS MaxID FROM " + tableName;
+	private int getTableMaxId(String tableName, String fieldName) throws IOException, SQLException {
+		String sql = "SELECT MAX(" + fieldName + ") AS MaxID FROM " + tableName;
 		
 		Connection conn = getConnection();
 		PreparedStatement stmt = conn.prepareStatement(sql);
 		ResultSet results = stmt.executeQuery();
+		int maxId = -1;
 		
 		while (results.next()) {
-			return results.getInt("MaxID");
+			maxId = results.getInt("MaxID") - 1;
 		}
 		
-		return 0;
+		conn.close();
+		return maxId;
+	}
+	
+	
+	public Map<Integer, Customer> getAllCustomers() throws IOException, SQLException {
+		String sql = "SELECT * from Customers";
+		Connection conn = getConnection();
+		PreparedStatement stmt = conn.prepareStatement(sql);
+		
+		ResultSet results = stmt.executeQuery();
+		
+		Map<Integer, Customer> customers = new HashMap<>();
+		
+		while (results.next()) {
+			int id = results.getInt("CustomerID");
+			String name = results.getString("Name");
+			String email = results.getString("Email");
+			String phone = results.getString("Phone");
+			customers.put(id, new Customer(id, name, email, phone));
+		}
+		
+		conn.close();
+		return customers;	
+	}
+	
+	public Map<Integer, Account> getAllAccounts() throws IOException, SQLException {
+		String sql = "SELECT * from Accounts";
+		Connection conn = getConnection();
+		PreparedStatement stmt = conn.prepareStatement(sql);
+		
+		ResultSet results = stmt.executeQuery();
+		
+		Map<Integer, Account> accounts = new HashMap<>();
+		
+		while (results.next()) {
+			int id = results.getInt("AccountID");
+			int customerId = results.getInt("CustomerID");
+			String type = results.getString("Type");
+			double balance = results.getDouble("Balance");
+			LocalDate creationDate = java.sql.Date.valueOf(results.getString("CreationDate")).toLocalDate();
+			
+			switch (type) {
+			case "generic": {
+				accounts.put(id, new Account(id, customerId, balance, creationDate));
+			}
+			case "current": {
+				accounts.put(id, new CurrentAccount(id, customerId, balance, creationDate));
+			}
+			case "savings": {
+				accounts.put(id, new SavingsAccount(id, customerId, balance, creationDate));
+			}
+			}
+		}
+		
+		conn.close();
+		return accounts;	
+	}
+	
+	public void updateAccountBalance(int id, double balance) throws IOException, SQLException {
+		String sql = ""
+				+ "UPDATE Accounts"
+				+ "SET Balance = ? "
+				+ "WHERE AccountID = ?;";
+		
+		Connection conn = getConnection();
+		PreparedStatement stmt = conn.prepareStatement(sql);
+		stmt.setInt(1, id);
+		stmt.setDouble(2, balance);
+		
+		stmt.execute();
+		conn.close();
+		return;
+		
 	}
 	
 }

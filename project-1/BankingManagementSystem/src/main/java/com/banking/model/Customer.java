@@ -10,9 +10,10 @@ public class Customer {
     private String email;
     private String phone;
 
-    public void setNextId(int newNextId) {
+    public static void setNextId(int newNextId) {
         nextId = newNextId;
     }
+    
     public int getNextId() {
     	return nextId;
     }
@@ -64,7 +65,7 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "ID: " + id + " | Name: " + name + " | Phone Number: " + phone;
+        return "ID: " + id + " | Name: " + name + "| Email Address: " + email + " | Phone Number: " + phone;
     }
 
 }

@@ -13,6 +13,10 @@ public class Transaction {
     private int fromAcct = -1;
     private double amt; //Amount
     
+    public static void setNextId(int newNextId) {
+        nextId = newNextId;
+    }
+    
     public int getId() {
     	return id;
     }
@@ -48,36 +52,7 @@ public class Transaction {
         this.amt = amt;
     }
 
-    public Transaction transact(Dictionary<Integer, Account> accounts) throws InvalidAccountException, InsufficientBalanceException {
-        System.out.println("1. Deposit");
-        System.out.println("2. Withdrawal");
-        System.out.println("3. Transfer");
-        System.out.println("4. Cancel");
-        System.out.println();
-        int selection = InputUtility.getMenuOption(4);
-
-        try {
-            switch (selection) {
-                case 1:
-                    return deposit(accounts);
-                case 2:
-                    return withdraw(accounts);
-                case 3:
-                    return transfer(accounts);
-                case 4:
-                    return null;
-            }
-        } catch (InvalidAccountException e) {
-            return null;
-        } catch (InsufficientBalanceException e) {
-            return null;
-        }
-
-        //Sanity check, this should actually be unreachable
-        return null;
-    }
-
-    private Transaction deposit(Dictionary<Integer, Account> accounts) throws InvalidAccountException {
+    public static Transaction deposit(Map<Integer, Account> accounts) throws InvalidAccountException {
         System.out.println("Enter account number: ");
         int acctNumber = InputUtility.getInt();
         Account acct = getAccount(accounts, acctNumber);
@@ -92,7 +67,7 @@ public class Transaction {
         return new Transaction(nextId++, "deposit", acctNumber, depositAmt);
     }
 
-    private Transaction withdraw(Dictionary<Integer, Account> accounts) throws InvalidAccountException, InsufficientBalanceException {
+    public static Transaction withdraw(Map<Integer, Account> accounts) throws InvalidAccountException, InsufficientBalanceException {
         System.out.println("Enter account number :");
         int acctNumber = InputUtility.getInt();
         Account acct = getAccount(accounts, acctNumber);
@@ -108,7 +83,7 @@ public class Transaction {
         return new Transaction(nextId++, "withdrawal", acctNumber, withdrawAmt);
     }
 
-    private Transaction transfer(Dictionary<Integer, Account> accounts) throws InvalidAccountException, InsufficientBalanceException {
+    public static Transaction transfer(Map<Integer, Account> accounts) throws InvalidAccountException, InsufficientBalanceException {
         System.out.println("Enter source account number: ");
         int srcAcctNumber = InputUtility.getInt();
         Account srcAcct = getAccount(accounts, srcAcctNumber);
@@ -137,7 +112,7 @@ public class Transaction {
         return new Transaction(nextId++, "transfer", srcAcctNumber, destAcctNumber, amt);
     }
 
-    private Account getAccount(Dictionary<Integer, Account> accounts, int id) {
+    private static Account getAccount(Map<Integer, Account> accounts, int id) {
         try {
             return accounts.get(id);
         } catch (Exception e) {

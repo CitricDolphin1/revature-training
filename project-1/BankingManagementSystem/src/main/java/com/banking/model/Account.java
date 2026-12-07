@@ -1,6 +1,7 @@
 package com.banking.model;
 import java.time.LocalDate;
 import java.util.Dictionary;
+import java.util.Map;
 
 import com.banking.exception.InsufficientBalanceException;
 import com.banking.utility.*;
@@ -59,7 +60,7 @@ public class Account {
         this.creationDate = creationDate;
     }
 
-    protected Account(String type, Dictionary<Integer, Customer> customers) {
+    protected Account(String type, Map<Integer, Customer> customers) {
         Customer customer = null;
         int incomingCustomerId = 0;
 
