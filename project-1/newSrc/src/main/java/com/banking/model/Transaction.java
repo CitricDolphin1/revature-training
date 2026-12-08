@@ -4,7 +4,6 @@ import javax.management.InvalidAttributeValueException;
 
 public class Transaction {
     private static int nextId = 0;
-    private static String nextTransferReference = "";   
 
     private int id;
     private String type; //Deposit, Withdrawal, Transfer
