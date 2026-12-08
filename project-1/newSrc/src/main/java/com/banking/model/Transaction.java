@@ -1,9 +1,11 @@
 package com.banking.model;
 
 import javax.management.InvalidAttributeValueException;
+import com.banking.utility.*;
 
 public class Transaction {
-    private static int nextId = 0;
+
+    private static NumberUtility nu = NumberUtility.getInstance();
 
     private int id;
     private String type; //Deposit, Withdrawal, Transfer
@@ -12,9 +14,6 @@ public class Transaction {
     private double amt; //Amount
     private String transferReference = "";
     
-    public static void setNextId(int newNextId) {
-        nextId = newNextId;
-    }
     public int getId() {
     	return id;
     }
@@ -40,7 +39,7 @@ public class Transaction {
             throw new IllegalArgumentException("Transaction amounts must match.");
         }
 
-        return new Transaction("transfer", target.getTargetAcct(), source.getTargetAcct(), target.getAmount());
+        return new Transaction(nu.getTransactionId(), "transfer", target.getTargetAcct(), source.getTargetAcct(), target.getAmount(), nu.getTransferReference());
     }
 
     public Transaction(int id, String type, int targetAcct, int sourceAcct, double amt, String xRef) {
@@ -60,7 +59,7 @@ public class Transaction {
     }
 
     public Transaction(String type, int targetAcct, int sourceAcct, double amt) {
-        this.id = nextId++;
+        this.id = nu.getTransactionId();
         this.type = type;
         this.targetAcct = targetAcct;
         this.sourceAcct = sourceAcct;
@@ -68,7 +67,7 @@ public class Transaction {
     }
 
     public Transaction(String type, int targetAcct, double amt) {
-        this.id = nextId++;
+        this.id = nu.getTransactionId();
         this.type = type;
         this.targetAcct = targetAcct;
         this.amt = amt;

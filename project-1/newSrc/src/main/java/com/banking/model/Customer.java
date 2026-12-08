@@ -1,21 +1,15 @@
 package com.banking.model;
 
-import com.banking.utility.InputUtility;
+import com.banking.utility.*;
 
 public class Customer {
-    private static int nextId = 0;
     
+    private static NumberUtility nu = NumberUtility.getInstance();
+
     private int id;
     public String name;
     public String email;
     public String phone;
-
-    public static void setNextId(int newNextId) {
-        nextId = newNextId;
-    }
-    public int getNextId() {
-        return nextId;
-    }
 
     public int getId() {
         return id;
@@ -49,7 +43,7 @@ public class Customer {
         System.out.println("Enter email address: ");
         String newEmail = InputUtility.getEmail();
 
-        return new Customer(nextId++, newName, newEmail, newPhone);
+        return new Customer(nu.getCustomerId(), newName, newEmail, newPhone);
     }
     
     @Override

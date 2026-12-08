@@ -16,7 +16,7 @@ public class CurrentAccount extends Account {
 
     @Override
     protected boolean balanceIsValid(double amt) {
-        if (balance - amt >= 0) {
+        if (amt >= 0) {
             return true;
         }
         System.out.println("Balance can not be less than 0.00");

@@ -57,9 +57,11 @@ public class Main {
                 }
             } catch (IOException e) {
                 System.out.println("DATABASE ERROR! Aborting.");
+                e.printStackTrace();
                 System.exit(1);
             } catch (SQLException e) {
                 System.out.println("DATABASE ERROR! Aborting.");
+                e.printStackTrace();
                 System.exit(1);
             }
 

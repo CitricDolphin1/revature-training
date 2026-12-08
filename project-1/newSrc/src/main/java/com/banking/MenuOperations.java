@@ -269,9 +269,8 @@ public class MenuOperations {
         System.out.println("Enter account ID: ");
         int id = InputUtility.getInt();
 
-        Account acct;
         try {
-            acct = db.getAccount(id);
+            db.getAccount(id);
         } catch (InvalidAccountException e) {
             System.out.println("Account ID not found, returning to menu.");
             return;
@@ -279,6 +278,8 @@ public class MenuOperations {
 
         List<Transaction> transactions = db.getAccountTransactions(id);
 
+        System.out.println("|  ID  |   Type   |  Amount  |Target Acct|Source Acct|Reference|");
+        System.out.println("--------------------------------------------------------------");
         for (Transaction t : transactions) {
             System.out.println(t);
         }

@@ -16,7 +16,7 @@ public class SavingsAccount extends Account {
 
     @Override
     protected boolean balanceIsValid(double amt) {
-        if (balance - amt >= 100) {
+        if (amt >= 100) {
             return true;
         }
         System.out.println("Savings account balance can not be less than 100.00");

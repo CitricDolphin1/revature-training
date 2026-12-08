@@ -5,24 +5,17 @@ import java.util.Map;
 
 import com.banking.BankOperations;
 import com.banking.exception.InsufficientBalanceException;
-import com.banking.utility.InputUtility;
+import com.banking.utility.*;
 
 public class Account implements BankOperations {
-    private static int nextId = 0;
     
+    private static NumberUtility nu = NumberUtility.getInstance();
     private int id;
     private int customerId;
     
     protected String type = "generic";
     protected double balance;
     protected LocalDate creationDate;
-
-    public static void setNextId(int newNextId) {
-        nextId = newNextId;
-    }
-    public int getNextId() {
-        return nextId;
-    }
 
     public int getId() {
         return id;
@@ -49,7 +42,7 @@ public class Account implements BankOperations {
     }
 
     public Account(int customerId, String type, double balance, LocalDate creationDate) {
-        this.id = nextId++;
+        this.id = nu.getAccountId();
         this.customerId = customerId;
         this.type = type;
         this.balance = balance;
@@ -75,7 +68,7 @@ public class Account implements BankOperations {
         do {
             System.out.println("Enter initial deposit amount: ");
             startingBalance = InputUtility.getFundAmt();
-        } while (!balanceIsValid(startingBalance));
+        } while (!balanceIsValid(startingBalance)); //It gets subtracted in the actual validity check, so it needs to be negative here
 
         this.balance = startingBalance;
     }

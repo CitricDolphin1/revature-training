@@ -368,11 +368,15 @@ public class DbConnection {
 		int maxId = 99999;
 		
 		while (results.next()) {
-			maxId = results.getInt("MaxID") - 1;
+			maxId = results.getInt("MaxID");
 		}
 		
 		conn.close();
-		return maxId;
+		if (maxId <= 99999) {
+			return 99999;
+		} else {
+			return maxId;
+		}
 	}
 	
 	public int getHighestTransferReference() throws IOException, SQLException {
@@ -388,12 +392,21 @@ public class DbConnection {
 		}
 		conn.close();
 
-		int max =
-		ids.stream()
-		.map(s -> s.substring(2))
-		.mapToInt(Integer::parseInt)
-		.max()
-		.orElse(999999);
+		if (ids.isEmpty()) {
+			return 999999;
+		}
+
+		int max = 999999;
+		try {
+			max =
+			ids.stream()
+			.map(s -> s.substring(2))
+			.mapToInt(Integer::parseInt)
+			.max()
+			.orElse(999999);
+		} catch (NullPointerException e) {
+			return 999999;
+		}
 
 		return max;
 
@@ -455,14 +468,14 @@ public class DbConnection {
 	
 	public void updateAccountBalance(int id, double balance) throws IOException, SQLException {
 		String sql = ""
-				+ "UPDATE Accounts"
+				+ "UPDATE Accounts "
 				+ "SET Balance = ? "
 				+ "WHERE AccountID = ?;";
 		
 		Connection conn = getConnection();
 		PreparedStatement stmt = conn.prepareStatement(sql);
-		stmt.setInt(1, id);
-		stmt.setDouble(2, balance);
+		stmt.setInt(2, id);
+		stmt.setDouble(1, balance);
 		
 		stmt.executeUpdate();
 		conn.close();
