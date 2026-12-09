@@ -9,6 +9,9 @@ import com.banking.utility.NumberUtility;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
+import java.sql.SQLException;
+
 @DisplayName("Transaction Tests")
 class TransactionTest {
 
@@ -79,9 +82,8 @@ class TransactionTest {
 
     @Test
     @DisplayName("mergeTransferTransactions with same amount succeeds")
-    void mergeTransferTransactions_sameAmount_succeeds() throws InvalidAttributeValueException {
+    void mergeTransferTransactions_sameAmount_succeeds() throws InvalidAttributeValueException, IOException, SQLException {
         NumberUtility util = NumberUtility.getInstance();
-        util.setNextTransactionId(5000);
 
         Transaction source = new Transaction(10, "withdrawal", 100, 100.0);
         Transaction target = new Transaction(20, "deposit", 200, 100.0);

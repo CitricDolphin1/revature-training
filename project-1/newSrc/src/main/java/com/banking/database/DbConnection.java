@@ -37,7 +37,7 @@ public class DbConnection {
 			
 			String makeCustomerTable = ""
 					+ "CREATE TABLE IF NOT EXISTS Customers ( "
-					+ "customer_id INT PRIMARY KEY, "
+					+ "CustomerID INT PRIMARY KEY, "
 					+ "Name VARCHAR(100), "
 					+ "Email VARCHAR(50), "
 					+ "Phone CHAR(10)"
@@ -49,8 +49,8 @@ public class DbConnection {
 					+ "Balance DOUBLE, "
 					+ "Type CHAR(7), "
 					+ "CreationDate DATE, "
-					+ "customer_id INT, "
-					+ "FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)"
+					+ "CustomerID INT, "
+					+ "FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)"
 					+ ");";
 			
 			String makeTransactionTable = ""
@@ -87,7 +87,7 @@ public class DbConnection {
 	}
 	
 	public void addCustomer(Customer customer) throws IOException, SQLException {
-		String sql = "INSERT INTO Customers (customer_id, Name, Email, Phone) "
+		String sql = "INSERT INTO Customers (CustomerID, Name, Email, Phone) "
 				+ "VALUES (?, ?, ?, ?);";
 		int id = customer.getId();
 		String name = customer.getName();
@@ -111,7 +111,7 @@ public class DbConnection {
 	}
 	
 	public Customer getCustomer(int findId) throws IOException, SQLException, InvalidAccountException {
-		String sql = "SELECT * FROM Customers WHERE customer_id = ?";
+		String sql = "SELECT * FROM Customers WHERE CustomerID = ?";
 		Connection conn = getConnection();
 		
 		PreparedStatement stmt = conn.prepareStatement(sql);
@@ -124,7 +124,7 @@ public class DbConnection {
 		String phone = "";
 		
 		while (results.next()) {
-			id = results.getInt("customer_id");
+			id = results.getInt("CustomerID");
 			name = results.getString("Name");
 			email = results.getString("Email");
 			phone = results.getString("Phone");
@@ -140,7 +140,7 @@ public class DbConnection {
 	}
 	
 	public void addAccount(Account acct) throws IOException, SQLException {
-		String sql = "INSERT INTO Accounts (AccountID, Balance, Type, CreationDate, customer_id) "
+		String sql = "INSERT INTO Accounts (AccountID, Balance, Type, CreationDate, CustomerID) "
 				+ "VALUES (?, ?, ?, ?, ?)";
 		int id = acct.getId();
 		int customerId = acct.getCustomerId();
@@ -179,7 +179,7 @@ public class DbConnection {
 		
 		while (results.next()) {
 			id = results.getInt("AccountID");
-			customerId = results.getInt("customer_id");
+			customerId = results.getInt("CustomerID");
 			type = results.getString("Type");
 			balance = results.getDouble("Balance");
 			creationDate = java.sql.Date.valueOf(results.getString("CreationDate")).toLocalDate();
@@ -208,7 +208,7 @@ public class DbConnection {
 	}
 	
 	public List<Account> getCustomerAccounts(int findId) throws IOException, SQLException {
-		String sql = "SELECT * FROM Accounts WHERE customer_id = ?";
+		String sql = "SELECT * FROM Accounts WHERE CustomerID = ?";
 		
 		Connection conn = getConnection();
 		PreparedStatement stmt = conn.prepareStatement(sql);
@@ -220,7 +220,7 @@ public class DbConnection {
 		
 		while (results.next()) {
 			int id = results.getInt("AccountID");
-			int customerId = results.getInt("customer_id");
+			int customerId = results.getInt("CustomerID");
 			String type = results.getString("Type");
 			double balance = results.getDouble("Balance");
 			LocalDate creationDate = java.sql.Date.valueOf(results.getString("CreationDate")).toLocalDate();
@@ -345,10 +345,51 @@ public class DbConnection {
 		conn.close();
 		return history;
 	}
+	
+	public boolean checkCustomerId(int id) throws IOException, SQLException {
+		return checkIfExists("Customers", "CustomerID", id);
+	}
+	public boolean checkAccountId(int id) throws IOException, SQLException {
+		return checkIfExists("Accounts", "AccountID", id);
+	}
+	public boolean checkTransactionId(int id) throws IOException, SQLException {
+		return checkIfExists("Customers", "CustomerID", id);
+	}
+
+	private boolean checkIfExists(String table, String field, int value) throws IOException, SQLException {
+		String sql = "SELECT * FROM " + table + " WHERE " + field + " = ?;"; //VERY non-resilient, do not expose
+		Connection conn = getConnection();
+		PreparedStatement stmt = conn.prepareStatement(sql);
+		stmt.setInt(1, value);
+		
+		ResultSet results = stmt.executeQuery();
+		while (results.next()) {
+			conn.close();
+			return true;
+		}
+		conn.close();
+		return false;
+	}
+
+	public boolean checkTransferReference(String id) throws IOException, SQLException {
+		String sql = "SELECT * FROM Transaction WHERE TransferReference = ?;"; //VERY non-resilient, do not expose
+		Connection conn = getConnection();
+		PreparedStatement stmt = conn.prepareStatement(sql);
+		stmt.setString(1, id);
+		
+		ResultSet results = stmt.executeQuery();
+		
+		while (results.next()) {
+			conn.close();
+			return true;
+		}
+		conn.close();
+		return false;
+	}
 
 	
 	public int getHighestCustomerId() throws IOException, SQLException {
-		return getTableMaxId("Customers", "customer_id");
+		return getTableMaxId("Customers", "CustomerID");
 	}
 	
 	public int getHighestAccountId() throws IOException, SQLException {
@@ -422,7 +463,7 @@ public class DbConnection {
 		Map<Integer, Customer> customers = new HashMap<>();
 		
 		while (results.next()) {
-			int id = results.getInt("customer_id");
+			int id = results.getInt("CustomerID");
 			String name = results.getString("Name");
 			String email = results.getString("Email");
 			String phone = results.getString("Phone");
@@ -444,7 +485,7 @@ public class DbConnection {
 		
 		while (results.next()) {
 			int id = results.getInt("AccountID");
-			int customerId = results.getInt("customer_id");
+			int customerId = results.getInt("CustomerID");
 			String type = results.getString("Type");
 			double balance = results.getDouble("Balance");
 			LocalDate creationDate = java.sql.Date.valueOf(results.getString("CreationDate")).toLocalDate();
@@ -480,7 +521,6 @@ public class DbConnection {
 		stmt.executeUpdate();
 		conn.close();
 		return;
-		
 	}
 	
 }

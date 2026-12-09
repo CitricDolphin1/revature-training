@@ -22,7 +22,6 @@ public class MenuOperations {
     private static MenuOperations instance = new MenuOperations();
     private MenuOperations() {};
     private DbConnection db = new DbConnection();
-    private NumberUtility numUtil = NumberUtility.getInstance();
 
     public static MenuOperations getInstance() {
         return instance;
@@ -40,10 +39,6 @@ public class MenuOperations {
     
     private void unsafeInit() throws IOException, SQLException {
 		db.init();
-		numUtil.setNextAccountId(db.getHighestAccountId() + 1);
-        numUtil.setnextCustomerId(db.getHighestCustomerId() + 1);
-        numUtil.setNextTransactionId(db.getHighestTransactionId() + 1);
-        numUtil.setNextTransferReference(db.getHighestTransferReference() + 1);
     }
 
     public void showMenu() {

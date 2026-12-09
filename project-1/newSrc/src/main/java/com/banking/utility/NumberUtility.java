@@ -1,6 +1,16 @@
 package com.banking.utility;
 
+import java.io.IOException;
+import java.security.SecureRandom;
+import java.sql.SQLException;
+
+import com.banking.database.DbConnection;
+
 public class NumberUtility {
+    
+    private SecureRandom random = new SecureRandom();
+    private DbConnection db = new DbConnection();
+
     private int nextCustomerId = 100000;
     private int nextAccountId = 100000;
     private int nextTransactionId = 100000;
@@ -12,29 +22,42 @@ public class NumberUtility {
         return instance;
     }
 
-    public void setnextCustomerId(int newId) {
-        nextCustomerId = newId;
-    }
-    public void setNextAccountId(int newId) {
-        nextAccountId = newId;
-    }
-    public void setNextTransactionId(int newId) {
-        nextTransactionId = newId;
-    }
-    public void setNextTransferReference(int newId) {
-        nextTransferReference = newId;
-    }
+    public int getCustomerId() throws IOException, SQLException {
+        int id;
+        do {
+            id = random.nextInt(899999);
+            id += 100000;
+        } while (db.checkCustomerId(id));
 
-    public int getCustomerId() {
-        return nextCustomerId++;
+        return id;
     }
-    public int getAccountId() {
-        return nextAccountId++;
+    public int getAccountId() throws IOException, SQLException {
+        int id;
+        do {
+            id = random.nextInt(899999);
+            id += 100000;
+        } while (db.checkAccountId(id));
+
+        return id;
     }
-    public int getTransactionId() {
-        return nextTransactionId++;
+    public int getTransactionId() throws IOException, SQLException {
+        int id;
+        do {
+            id = random.nextInt(899999);
+            id += 100000;
+        } while (db.checkTransactionId(id));
+
+        return id;
     }
-    public String getTransferReference() {
-        return "R-" + Integer.toString(nextTransferReference++);
+    public String getTransferReference() throws IOException, SQLException {
+        int id;
+        String idString;
+        do {
+            id = random.nextInt(8999999);
+            id += 1000000;
+            idString = "R-" + Integer.toString(id);
+        } while (db.checkTransferReference(idString));
+
+        return idString;
     }
 }

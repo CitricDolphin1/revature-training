@@ -1,5 +1,8 @@
 package com.banking.model;
 
+import java.io.IOException;
+import java.sql.SQLException;
+
 import com.banking.utility.*;
 
 public class Customer {
@@ -31,7 +34,7 @@ public class Customer {
         this.phone = phone;
     }
 
-    public static Customer newCustomer() {
+    public static Customer newCustomer() throws IOException, SQLException {
         String newName;
         String newPhone;
 

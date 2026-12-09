@@ -1,5 +1,8 @@
 package com.banking.model;
 
+import java.io.IOException;
+import java.sql.SQLException;
+
 import javax.management.InvalidAttributeValueException;
 import com.banking.utility.*;
 
@@ -33,7 +36,7 @@ public class Transaction {
         return transferReference;
     }
 
-    public static Transaction mergeTransferTransactions(Transaction target, Transaction source) throws InvalidAttributeValueException {
+    public static Transaction mergeTransferTransactions(Transaction target, Transaction source) throws InvalidAttributeValueException, IOException, SQLException {
         
         if (target.getAmount() != source.getAmount()) {
             throw new IllegalArgumentException("Transaction amounts must match.");
@@ -58,7 +61,7 @@ public class Transaction {
         this.amt = amt;
     }
 
-    public Transaction(String type, int targetAcct, int sourceAcct, double amt) {
+    public Transaction(String type, int targetAcct, int sourceAcct, double amt) throws IOException, SQLException {
         this.id = nu.getTransactionId();
         this.type = type;
         this.targetAcct = targetAcct;
@@ -66,7 +69,7 @@ public class Transaction {
         this.amt = amt;
     }
 
-    public Transaction(String type, int targetAcct, double amt) {
+    public Transaction(String type, int targetAcct, double amt) throws IOException, SQLException {
         this.id = nu.getTransactionId();
         this.type = type;
         this.targetAcct = targetAcct;

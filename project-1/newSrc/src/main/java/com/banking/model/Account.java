@@ -1,5 +1,7 @@
 package com.banking.model;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Map;
 
@@ -41,7 +43,7 @@ public class Account implements BankOperations {
         this.creationDate = creationDate;
     }
 
-    public Account(int customerId, String type, double balance, LocalDate creationDate) {
+    public Account(int customerId, String type, double balance, LocalDate creationDate) throws IOException, SQLException {
         this.id = nu.getAccountId();
         this.customerId = customerId;
         this.type = type;
@@ -49,7 +51,7 @@ public class Account implements BankOperations {
         this.creationDate = creationDate;
     }
 
-    protected Account(String type, Map<Integer, Customer> customers) {
+    protected Account(String type, Map<Integer, Customer> customers) throws IOException, SQLException {
         Customer customer = null;
         int incomingCustomerId = 0;
 
@@ -78,13 +80,13 @@ public class Account implements BankOperations {
     }
 
     @Override
-    public Transaction deposit(double amt) {
+    public Transaction deposit(double amt) throws IOException, SQLException {
         balance += amt;
         return new Transaction("deposit", this.id, amt);
     }
 
     @Override
-    public Transaction withdraw(double amt) throws InsufficientBalanceException {
+    public Transaction withdraw(double amt) throws InsufficientBalanceException, IOException, SQLException {
         if (balanceIsValid(balance - amt)) {
             balance -= amt;
         } else {

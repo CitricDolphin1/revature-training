@@ -1,11 +1,13 @@
 package com.banking.model;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Map;
 
 public class SavingsAccount extends Account {
 
-    public SavingsAccount(Map<Integer, Customer> customers) {
+    public SavingsAccount(Map<Integer, Customer> customers) throws IOException, SQLException {
         super("savings", customers);
     }
 
