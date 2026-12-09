@@ -3,6 +3,6 @@
         "src/main/java"
     ],
     "java.project.outputPath": "target/classes",
-    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.updateBuildConfiguration": "automatic",
     "java.jdt.ls.java.home": ""
 }

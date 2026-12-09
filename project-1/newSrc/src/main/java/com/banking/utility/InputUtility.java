@@ -91,7 +91,7 @@ public class InputUtility {
         }
     }
 
-    private static boolean isValidEmail(String email) {
+    static boolean isValidEmail(String email) {
         if (
             email == null || //checked first to short-circuit the check and avoid null dereference
             email.equals("") ||

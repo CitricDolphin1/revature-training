@@ -79,7 +79,7 @@ public class Transaction {
     @Override
     public String toString() {
         String formattedTargetId = String.format("%1$11s", Integer.toString(targetAcct));
-        String formattedSourceId = sourceAcct == -1 ? "    N/A    " : String.format("%1$11s", Integer.toString(targetAcct));
+        String formattedSourceId = sourceAcct == -1 ? "    N/A    " : String.format("%1$11s", Integer.toString(sourceAcct));
         String formattedAmt = String.format("%1$10s", Double.toString(amt));
         String formattedType = String.format("%1$10s", type);
         String formattedReference = transferReference == ""? "   N/A   ": String.format("%1$9s", transferReference);
