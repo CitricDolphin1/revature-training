@@ -1,5 +1,7 @@
 let inputForm = document.getElementById("inputForm");
 let inputBox = document.getElementById("inputBox");
+let todoList = document.getElementById("todoList");
+let statusBox = document.getElementById("status");
 
 inputForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -8,28 +10,35 @@ inputForm.addEventListener("submit", (event) => {
 
 function addItem(text) {
     if (text.length > 25) {
+        statusBox.textContent = "Your item can be no more than 25 characters."
         return;
     }
 
-    let todoList = document.getElementById("todoList");
     let newItem = document.createElement("div");
     newItem.innerHTML = `
     <p class="todoItemText">${text}</p>
-    <button type="button" onclick=markDone() class="doneButton">Mark Done</button>
-    <button type="button" onclick=deleteSelf() class="deleteButton">Delete</button>
+    <button type="button" class="doneButton">Mark Done</button>
+    <button type="button" class="deleteButton">Delete</button>
     `
 
     newItem.classList.add("todoItem");
 
     todoList.appendChild(newItem);
+
+    statusBox.textContent = "Item added!";
+    inputBox.value = "";
 }
 
-function markDone(button) {
-    let entry = button.parentElement;
-    let text = entry.getElementsByClassName("todoItemText")[0];
-    text.classList.add("done");
-}
+todoList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("doneButton")) {
 
-function deleteSelf(element) {
-    element.remove();
-}
+        let entry = event.target.parentElement;
+        let text = entry.querySelector(".todoItemText");
+        text.classList.add("done");
+
+    } else if (event.target.classList.contains("deleteButton")) {
+        
+        let entry = event.target.closest(".todoItem");
+        entry.remove();
+    }
+});

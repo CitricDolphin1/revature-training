@@ -26,3 +26,21 @@
     margin: 0 auto;
     width: 60%;
 }
+
+.done {
+    color: darkgray;
+    text-decoration: line-through;
+}
+
+.todoItem {
+    display: flex;
+    flex-direction: row;
+}
+
+.todoItem * {
+    margin: 5px;
+}
+
+.todoItem button {
+    border-radius: 50px;
+}
