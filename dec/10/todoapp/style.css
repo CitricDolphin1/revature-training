@@ -1,0 +1,28 @@
+* {
+    font-family: sans-serif;
+}
+
+#inputBox {
+    display: block;
+    height: 4em;
+    margin: 50px auto 50px auto;
+    width: 60%;
+}
+
+#status {
+    display: block;
+    margin: 0 auto;
+    width: 60%;
+}
+
+#listHeader {
+    display: block;
+    margin: 0 auto;
+    width: 60%;
+}
+
+#todoList {
+    display: block;
+    margin: 0 auto;
+    width: 60%;
+}

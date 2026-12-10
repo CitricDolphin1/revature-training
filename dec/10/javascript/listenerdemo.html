@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form - Event Listener Demo</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <br><br>
+
+        <button type="submit">Login</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <p id="message">Please enter your login details.</p>
+
+
+    <script>
+
+        let loginForm = document.getElementById("loginForm");
+        let username = document.getElementById("username");
+        let password = document.getElementById("password");
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault(); //prevent the default browser behavior of submitting the form
+
+            if (username.value === "admin" && password.value === "pass") {
+                let message = document.getElementById("message");
+                message.innerHTML = `Login successful, welcome ${username.value}`;
+            } else {
+                let message = document.getElementById("message");
+                message.innerHTML = `Invalid username and passsowrd`;
+            }
+        })
+
+        //Write a listener on username for the event input to display the entered username and show the message in the message element
+        username.addEventListener("input", (event) => {
+            let message = document.getElementById("message");
+            message.innerHTML = `Entered username is: ${username.value}`;
+        })
+
+        //Listener on keyup event to show the password length
+        password.addEventListener("keyup", (event) => {
+            message.innerHTML = `Password length: ${password.value.length}`;
+        })
+
+    </script>
+
+</body>
+</html>
