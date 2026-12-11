@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 7</title>
+</head>
+<body>
+    <input type="text" id="inputBox">
+    <button id="submitButton" onclick="submit()">Submit</button>
+    <p id="status"></p>
+
+    <script>
+
+        async function submit() {
+            let inputBox = await document.getElementById("inputBox");
+            let value = await inputBox.value;
+            await getPostAsync(value);
+        }
+
+        //fetch does not error on 404 because it is still a valid response with data that the developer may wish to use.
+        async function getPostAsync(id) {
+            let response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`);
+            if (!response.ok) {
+                let status = document.getElementById("status");
+                status.textContent = "Post not found (404)";
+                throw new Error(response.status);
+            } else {
+                let data = await response.json();
+                console.log(data);
+                let status = document.getElementById("status");
+                status.innerHTML = `Title: ${data.title}<br>Body: ${data.body}`;
+            }
+        }
+
+    </script>
+</body>
+</html>

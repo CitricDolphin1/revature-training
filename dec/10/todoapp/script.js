@@ -29,16 +29,17 @@ function addItem(text) {
     inputBox.value = "";
 }
 
+//Activates when a click event happens anywhere in the todolist
 todoList.addEventListener("click", (event) => {
-    if (event.target.classList.contains("doneButton")) {
+    if (event.target.classList.contains("doneButton")) { //Only trigger if the done button was clicked
 
         let entry = event.target.parentElement;
         let text = entry.querySelector(".todoItemText");
         text.classList.add("done");
 
-    } else if (event.target.classList.contains("deleteButton")) {
+    } else if (event.target.classList.contains("deleteButton")) { //Only trigger if the delete button was clicked
         
-        let entry = event.target.closest(".todoItem");
+        let entry = event.target.closest(".todoItem"); //Nearest element in the DOM tree with class todoItem, which will always be the button's parent div
         entry.remove();
     }
 });

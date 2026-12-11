@@ -1,2 +1,3 @@
 *.DS_STORE
 *rootPassword.txt
+node_modules

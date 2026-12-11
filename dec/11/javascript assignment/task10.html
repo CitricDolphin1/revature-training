@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 10</title>
+</head>
+<body>
+    <input id="inputBox">
+    <button id="submit" onClick="getAll()">Submit</button>
+    <div id="results"></div>
+
+    <script>
+        
+        async function getAll() {
+            let id = await document.getElementById("inputBox").value;
+            let resultField = document.getElementById("results");
+            if (id > 10 || id < 1) {
+                resultField.innerHTML = "Invalid ID, must be 1-10";
+                return;
+            }
+
+            let users = fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+            let posts = fetch(`https://jsonplaceholder.typicode.com/posts?userId=${id}`);
+            let todos = fetch(`https://jsonplaceholder.typicode.com/todos?userId=${id}`);
+
+            console.time("Promise Time");
+            let results = await Promise.all([users, posts, todos]);
+            console.timeEnd("Promise Time");
+            //took 168ms
+
+            let userResults;
+            let postResults;
+            let todoResults;
+
+            try {
+                userResults = await results[0].json();
+                postResults = await results[1].json();
+                todoResults = await results[2].json();
+            } catch (error) {
+                console.log("Failed to parse results:", error)
+                resultField.innerHTML = "An error occurred, see log for details."
+            }
+
+            let content = "";
+            console.log(userResults);
+            content += `<p>Name: ${userResults.name}<br>Company: ${userResults.company.name}</p>`;
+            content += `<p>Total Posts: ${Object.keys(postResults).length}</p>`
+            content += "<p>First three post titles:</p>";
+            content += "<ul>";
+
+            for (let i = 0; i < 3; i++) {
+                let title = postResults[i].title;
+                console.log(title);
+                content += `<li>${title}</li>`
+            }
+            content += "</ul>";
+
+            let doneTodos = todoResults.filter((todo) => {
+                return todo.completed;
+            });
+
+            console.log(doneTodos);
+
+            content += `Todos completed: ${doneTodos.length} of ${Object.keys(todoResults).length}`;
+            resultField.innerHTML = content;
+
+
+
+        }
+
+    </script>
+</body>
+</html>
