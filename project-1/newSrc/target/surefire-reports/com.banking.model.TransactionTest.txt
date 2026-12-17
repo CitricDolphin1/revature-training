@@ -1,4 +1,18 @@
 -------------------------------------------------------------------------------
 Test set: com.banking.model.TransactionTest
 -------------------------------------------------------------------------------
-Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.banking.model.TransactionTest
+Tests run: 13, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.295 s <<< FAILURE! -- in com.banking.model.TransactionTest
+com.banking.model.TransactionTest.mergeTransferTransactions_sameAmount_succeeds -- Time elapsed: 0.251 s <<< ERROR!
+java.sql.SQLSyntaxErrorException: Table 'bankingsystem.transaction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:972)
+	at com.banking.database.DbConnection.checkTransferReference(DbConnection.java:380)
+	at com.banking.utility.NumberUtility.getTransferReference(NumberUtility.java:59)
+	at com.banking.model.Transaction.mergeTransferTransactions(Transaction.java:45)
+	at com.banking.model.TransactionTest.mergeTransferTransactions_sameAmount_succeeds(TransactionTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

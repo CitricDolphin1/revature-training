@@ -1,2 +1,5 @@
 classpath:/Users/alex/.m2/repository/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar	2481560:1681683093000
 classpath:/Users/alex/.m2/repository/com/google/protobuf/protobuf-java/3.21.9/protobuf-java-3.21.9.jar	1671409:1666818740000
+classpath:/Users/alex/.m2/repository/ch/qos/logback/logback-classic/1.5.16/logback-classic-1.5.16.jar	306722:1736114667000
+classpath:/Users/alex/.m2/repository/ch/qos/logback/logback-core/1.5.16/logback-core-1.5.16.jar	621606:1736114634000
+classpath:/Users/alex/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar	69435:1723281306000

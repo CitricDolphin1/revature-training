@@ -372,7 +372,7 @@ public class DbConnection {
 	}
 
 	public boolean checkTransferReference(String id) throws IOException, SQLException {
-		String sql = "SELECT * FROM Transaction WHERE TransferReference = ?;"; //VERY non-resilient, do not expose
+		String sql = "SELECT * FROM Transactions WHERE TransferReference = ?;"; //VERY non-resilient, do not expose
 		Connection conn = getConnection();
 		PreparedStatement stmt = conn.prepareStatement(sql);
 		stmt.setString(1, id);

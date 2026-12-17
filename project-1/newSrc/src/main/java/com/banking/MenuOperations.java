@@ -17,11 +17,16 @@ import java.util.*;
 
 import javax.management.InvalidAttributeValueException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class MenuOperations {
 
     private static MenuOperations instance = new MenuOperations();
     private MenuOperations() {};
     private DbConnection db = new DbConnection();
+
+    private Logger logger = LoggerFactory.getLogger("MenuOperations");
 
     public static MenuOperations getInstance() {
         return instance;
@@ -31,8 +36,9 @@ public class MenuOperations {
     	try {
 			unsafeInit();
 		} catch (IOException | SQLException e) {
-			System.out.println("DB ERROR, ABORTING!");
-			e.printStackTrace();
+			System.out.println("FAILED TO INIT! Aborting.");
+            System.out.println("See log for more details");
+            logger.error(Arrays.toString(e.getStackTrace()));
 			System.exit(1);
 		}
     }

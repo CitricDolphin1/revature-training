@@ -2,11 +2,17 @@ package com.banking;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Arrays;
+
+import org.slf4j.*;
 
 import com.banking.utility.InputUtility;
 
 public class Main {
     public static void main(String[] args) {
+
+        Logger logger = LoggerFactory.getLogger("main");
+
         MenuOperations mo = MenuOperations.getInstance();
         mo.init();
 
@@ -56,12 +62,15 @@ public class Main {
                     }
                 }
             } catch (IOException e) {
-                System.out.println("DATABASE ERROR! Aborting.");
-                e.printStackTrace();
+                System.out.println("FAILED TO LOAD PASSWORD FILE! Aborting.");
+                System.out.println("See log for more details.");
+                logger.error(Arrays.toString(e.getStackTrace()));
                 System.exit(1);
             } catch (SQLException e) {
                 System.out.println("DATABASE ERROR! Aborting.");
                 e.printStackTrace();
+                System.out.println("See log for more details.");
+                logger.error(Arrays.toString(e.getStackTrace()));
                 System.exit(1);
             }
 

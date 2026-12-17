@@ -1,9 +1,13 @@
 package com.banking.utility;
 import java.util.*;
 
+import org.slf4j.*;
+
 public class InputUtility {
 
     private static Scanner scanner = new Scanner(System.in);
+
+    private static Logger logger = LoggerFactory.getLogger("main");
 
     public static int getMenuOption(int maxOption) {
         int selection = -1;
@@ -100,6 +104,7 @@ public class InputUtility {
             email.charAt(email.length() - 1) == '.' //email can not end in a dot
         )
         {
+            logger.debug("Email addr " + email + " rejected early");
             return false;
         }
         
@@ -112,6 +117,7 @@ public class InputUtility {
             
             if (letter == '@') {
                 if (foundAtSign) {
+                    logger.debug("email addr " + email + " rejected due to excessive @ symbols");
                     return false; //only one @ sign allowed
                 } else {
                     foundAtSign = true;
@@ -133,6 +139,7 @@ public class InputUtility {
             }
         }
 
+        logger.debug("email addr " + email + "rejected due to invalid dots");
         return false;
     }
 
