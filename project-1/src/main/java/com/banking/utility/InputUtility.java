@@ -98,7 +98,7 @@ public class InputUtility {
     static boolean isValidEmail(String email) {
         if (
             email == null || //checked first to short-circuit the check and avoid null dereference
-            email.equals("") ||
+            email.equals("") || //can not be empty
             email.length() < 6 || //shortest possible valid email format: a@b.co
             email.charAt(0) == '@' || //email can not end with an @ sign
             email.charAt(email.length() - 1) == '.' //email can not end in a dot
