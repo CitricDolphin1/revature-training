@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "pName": "Laptop",
+      "price": "550001"
+    },
+    {
+      "id": 2,
+      "pName": "iPhone",
+      "price": "12233",
+      "pname": ""
+    },
+    {
+      "id": "3",
+      "pName": "Tablet",
+      "price": "40000"
+    },
+    {
+      "id": "4",
+      "pName": "Television",
+      "price": "800000"
+    }
+  ]
+}
