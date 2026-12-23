@@ -11,6 +11,9 @@ import App1 from "./components/LiftingState/App1"
 import UseRefDemo from './components/Ref/UseRefDemo';
 import AppHoc from './components/HOCStudent/AppHoc';
 import InterestApp from './components/InterestCalc/InterestApp';
+import AppContext from './components/ContextDemo/AppContext';
+import LoginControl from './components/LoginControl/LoginControl';
+import LoginUncontrolled from './components/LoginUncontrolled/LoginUncontrolled';
 
 function App() {
   return (
@@ -26,7 +29,10 @@ function App() {
       {/* <App1/> */}
       {/* <UseRefDemo/> */}
       {/* <AppHoc/> */}
-      <InterestApp/>
+      {/* <InterestApp/> */}
+      {/* <AppContext/> */}
+      {/* <LoginControl/> */}
+      <LoginUncontrolled/>
     </div>
   );
 }
